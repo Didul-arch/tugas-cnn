@@ -57,8 +57,49 @@ Sigmoid digunakan untuk masalah klasifikasi biner, di mana outputnya adalah prob
 Jumlah filter biasanya bertambah pada layer yang lebih dalam karena lapisan yang lebih dalam bertanggung jawab untuk menangkap fitur yang lebih kompleks dan abstrak dari data input. Dengan menambahkan lebih banyak filter, model dapat belajar untuk mengenali berbagai pola dan fitur yang lebih rumit, sehingga meningkatkan kemampuan model untuk melakukan klasifikasi atau tugas lainnya dengan lebih baik.
 
 = BAGIAN 2
+Pada bagian 2, praktikan diminta untuk membuat model CNN untuk klasifikasi citra (anjing dan kucing) dengan menggunakan dataset yang diambil dari kaggle. Dataset terdiri dari 500 gambar anjing dan 500 gambar kucing yang digenerate melalui Gen AI, lalu data dibagi menjadi data latih (70%) dan data validasi (30%).
 
+#figure(
+  image("assets/dataset.png"),
+  caption: [Dataset yang digunakan],
+)
+#figure(
+  image("assets/sample_images.png"),
+  caption: [Contoh gambar dari dataset],
+)
+#pagebreak()
 
+Model yang dibuat memiliki arsitektur yang terdiri dari beberapa lapisan konvolusi, pooling, dan dense. Model ini dirancang untuk menangkap fitur yang relevan dari gambar anjing dan kucing untuk melakukan klasifikasi dengan baik.
+#figure(
+  image("assets/model-summary2.png"),
+  caption: [Arsitektur model CNN yang dibuat],
+)
+Model dilatih selama 10 epoch dengan menggunakan optimizer Adam dan fungsi loss binary crossentropy. Callback EarlyStopping diterapkan dengan memantau val_accuracy (patience=5) dan restore_best_weights=True untuk mencegah overfitting serta memastikan bobot terbaik tersimpan.
+
+#figure(
+  image("assets/training_history.png"),
+  caption: [Grafik akurasi dan loss selama pelatihan],
+)
+
+Berdasarkan grafik pelatihan, model menunjukkan konvergensi yang baik. Akurasi training terus meningkat hingga mencapai 99,71%, sementara akurasi validasi stabil di angka 95,58%. Nilai loss training dan validasi sama-sama menurun secara konsisten, yang mengindikasikan bahwa model mampu belajar dengan baik tanpa tanda-tanda overfitting yang signifikan.
+
+Evaluasi akhir dilakukan menggunakan classification report pada data validasi (294 sampel: 144 kucing, 150 anjing). Hasil evaluasi ditunjukkan pada tabel berikut.
+
+#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    align: center,
+    table.header([*Kelas*], [*Precision*], [*Recall*], [*F1-Score*], [*Support*]),
+    [Cats], [0.97], [0.94], [0.95], [144],
+    [Dogs], [0.94], [0.97], [0.96], [150],
+    [*Accuracy*], [], [], [*0.96*], [*294*],
+    [Macro Avg], [0.96], [0.96], [0.96], [294],
+    [Weighted Avg], [0.96], [0.96], [0.96], [294],
+  ),
+  caption: [Hasil evaluasi model pada data validasi],
+)
+
+Model berhasil mengklasifikasikan anjing dan kucing dengan akurasi keseluruhan sebesar 96%. Kelas kucing memiliki precision lebih tinggi (0,97) namun recall sedikit lebih rendah dibanding kelas anjing, yang berarti model sedikit lebih sering salah mengklasifikasikan kucing sebagai anjing dibanding sebaliknya. Secara keseluruhan, performa model cukup seimbang antara kedua kelas.
 = KESIMPULAN
 
 Tuliskan kesimpulan singkat di sini.
