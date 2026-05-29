@@ -11,12 +11,12 @@
 )
 
 #halaman-sampul(
-  judul: "JUDUL LAPORAN PRAKTIKUM",
-  nama: "NAMA LENGKAP",
-  nim: "NXXXXXXXXX",
-  program-studi: "PROGRAM STUDI",
-  fakultas: "Nama Fakultas/Sekolah",
-  tahun: "20XX",
+  judul: "Laporan Kerja Praktikum CNN",
+  nama: "Syafiq Syadidul Azmi",
+  nim: "G6401231075",
+  program-studi: "ILMU KOMPUTER",
+  fakultas: "SEKOLAH SAINS DATA MATEMATIKA DAN INFORMATIKA",
+  tahun: "2026",
   logo: image("assets/logo-ipb.png", width: 2.5cm),
 )
 
@@ -81,7 +81,7 @@ Model dilatih selama 10 epoch dengan menggunakan optimizer Adam dan fungsi loss 
   caption: [Grafik akurasi dan loss selama pelatihan],
 )
 
-Berdasarkan grafik pelatihan, model menunjukkan konvergensi yang baik. Akurasi training terus meningkat hingga mencapai 99,71%, sementara akurasi validasi stabil di angka 95,58%. Nilai loss training dan validasi sama-sama menurun secara konsisten, yang mengindikasikan bahwa model mampu belajar dengan baik tanpa tanda-tanda overfitting yang signifikan.
+Berdasarkan grafik pelatihan, model menunjukkan konvergensi yang baik. Akurasi training terus meningkat hingga mencapai 99,85%, sementara akurasi validasi stabil di angka 94,22%. Nilai loss training dan validasi sama-sama menurun secara konsisten, namun jarak antara kurva training dan validasi mulai terlihat lebih jelas sehingga ada kemungkinan overfitting ringan.
 
 Evaluasi akhir dilakukan menggunakan classification report pada data validasi (294 sampel: 144 kucing, 150 anjing). Hasil evaluasi ditunjukkan pada tabel berikut.
 
@@ -90,16 +90,61 @@ Evaluasi akhir dilakukan menggunakan classification report pada data validasi (2
     columns: (auto, auto, auto, auto, auto),
     align: center,
     table.header([*Kelas*], [*Precision*], [*Recall*], [*F1-Score*], [*Support*]),
-    [Cats], [0.97], [0.94], [0.95], [144],
-    [Dogs], [0.94], [0.97], [0.96], [150],
-    [*Accuracy*], [], [], [*0.96*], [*294*],
-    [Macro Avg], [0.96], [0.96], [0.96], [294],
-    [Weighted Avg], [0.96], [0.96], [0.96], [294],
+    [cats], [0.92], [0.97], [0.94], [144],
+    [dogs], [0.97], [0.92], [0.94], [150],
+    [*accuracy*], [], [], [*0.94*], [*294*],
+    [macro avg], [0.94], [0.94], [0.94], [294],
+    [weighted avg], [0.94], [0.94], [0.94], [294],
   ),
   caption: [Hasil evaluasi model pada data validasi],
 )
 
-Model berhasil mengklasifikasikan anjing dan kucing dengan akurasi keseluruhan sebesar 96%. Kelas kucing memiliki precision lebih tinggi (0,97) namun recall sedikit lebih rendah dibanding kelas anjing, yang berarti model sedikit lebih sering salah mengklasifikasikan kucing sebagai anjing dibanding sebaliknya. Secara keseluruhan, performa model cukup seimbang antara kedua kelas.
-= KESIMPULAN
+Model berhasil mengklasifikasikan anjing dan kucing dengan akurasi keseluruhan sebesar 94%. Kelas kucing memiliki precision 0,92 dan recall 0,97, sedangkan kelas anjing memiliki precision 0,97 dan recall 0,92. Hasil ini menunjukkan bahwa performa model cukup baik dan lebih seimbang, meskipun masih ada beberapa sampel yang tertukar di antara kedua kelas.
 
-Tuliskan kesimpulan singkat di sini.
+Secara umum, akurasi training meningkat dari epoch ke epoch, sedangkan akurasi validasi juga mengikuti pola yang sama meskipun kenaikannya tidak selalu setajam training. Hal ini didukung oleh penurunan loss training yang konsisten selama pelatihan, sehingga model dapat dikatakan belajar dengan baik. Namun, masih terdapat gap antara training dan validation, karena akurasi training lebih tinggi daripada akurasi validasi. Gap ini belum terlalu besar, sehingga model masih tergolong cukup general dan belum menunjukkan overfitting yang parah.
+
+Pada citra yang salah klasifikasi, penyebab yang paling mungkin adalah kemiripan visual antar kelas, misalnya pose hewan, pencahayaan, latar belakang, atau sebagian tubuh hewan yang tertutup. Selain itu, variasi ekspresi, sudut pengambilan gambar, dan kualitas citra juga dapat membuat model kesulitan membedakan fitur penting. Dengan kata lain, misclassification terjadi ketika ciri visual yang dipelajari model tidak cukup kuat untuk membedakan contoh tertentu dari data validasi.
+
+#figure(
+  image("assets/test_predictions.png"),
+  caption: [Hasil prediksi model pada citra uji baru],
+)
+
+Berdasarkan citra uji baru, model masih melakukan kesalahan klasifikasi pada kedua gambar. Citra kucing diprediksi sebagai anjing dengan confidence yang tinggi, sedangkan citra anjing diprediksi sebagai kucing dengan confidence yang lebih rendah. Hasil ini menunjukkan bahwa model belum sepenuhnya stabil ketika dihadapkan pada gambar baru yang memiliki karakteristik visual tertentu, sehingga ciri yang dipelajari dari data latih belum selalu cukup kuat untuk membedakan kedua kelas secara konsisten.
+
+== Pertanyaan
+=== Bagaimana perubahan akurasi dan loss selama training?
+Akurasi training cenderung meningkat seiring bertambahnya epoch, sedangkan loss training menurun karena model semakin mampu menyesuaikan bobotnya terhadap data latih. Pola pada validasi juga mengikuti arah yang sama, walaupun biasanya lebih berfluktuasi dan nilainya sedikit lebih rendah daripada training.
+
+=== Apakah model menunjukkan tanda overfitting? Jelaskan berdasarkan grafik.
+Berdasarkan grafik terbaru, model mulai menunjukkan kemungkinan overfitting ringan karena akurasi training jauh lebih tinggi daripada akurasi validasi dan gap keduanya terlihat cukup jelas. Percobaan pada citra baru juga mendukung hal ini karena kedua gambar test masih salah diklasifikasikan, salah satunya bahkan dengan confidence tinggi. Jadi, model belum overfitting berat, tetapi ada tanda bahwa generalisasinya belum sepenuhnya stabil.
+
+=== Mengapa beberapa citra salah diklasifikasikan?
+Beberapa citra salah diklasifikasikan karena model belum selalu mampu menangkap fitur pembeda yang cukup kuat. Kesalahan ini biasanya muncul ketika citra memiliki kemiripan visual yang tinggi antar kelas atau ketika objek terlihat tidak jelas.
+
+=== Faktor apa yang mungkin memengaruhi performa model? Apakah pencahayaan, sudut objek, latar belakang, atau variasi pose berpengaruh?
+Ya, semua faktor tersebut berpengaruh. Pencahayaan, sudut objek, latar belakang, dan variasi pose dapat mengubah tampilan visual citra sehingga model lebih sulit mengenali pola yang konsisten. Kualitas citra dan keberadaan noise juga ikut memengaruhi hasil klasifikasi.
+
+=== Jika jumlah epoch ditambah, apa kemungkinan dampaknya?
+Jika jumlah epoch ditambah, akurasi training mungkin masih meningkat, tetapi performa validasi belum tentu ikut membaik. Apabila pelatihan terlalu lama, model justru bisa mulai menyesuaikan diri terlalu spesifik terhadap data latih sehingga risiko overfitting meningkat.
+
+=== Jika ukuran citra diubah dari 128 x 128 menjadi 64 x 64, apa kemungkinan konsekuensinya?
+Jika ukuran citra diperkecil menjadi 64 x 64, detail visual akan berkurang sehingga informasi penting pada citra bisa hilang. Akibatnya, model berpotensi lebih sulit membedakan kelas dan akurasi dapat menurun, meskipun proses komputasi menjadi lebih ringan.
+
+=== Mengapa klasifikasi citra nyata sering lebih sulit daripada contoh dataset yang sederhana?
+Klasifikasi citra nyata lebih sulit karena data nyata biasanya lebih beragam, lebih kompleks, dan tidak selalu bersih seperti contoh dataset sederhana. Variasi pencahayaan, pose, latar belakang, occlusion, dan noise membuat model harus belajar dari kondisi yang jauh lebih tidak seragam.
+
+== Percobaan Lanjutan
+Pada percobaan lanjutan, model dimodifikasi dengan menambahkan data augmentation, dropout, serta satu convolution layer tambahan, lalu dilatih selama 15 epoch. Hasil pengujian menunjukkan akurasi training sebesar 99,42% dan akurasi validation sebesar 96,60%. Dibandingkan model sebelumnya, performa validasi sedikit meningkat dan model menjadi lebih kuat dalam mengenali pola umum data, meskipun masih terlihat gap antara training dan validation yang menandakan model belum sepenuhnya bebas dari overfitting ringan.
+
+#figure(
+  image("assets/model-summary-lanjutan.png"),
+  caption: [Arsitektur model CNN setelah modifikasi pada percobaan lanjutan],
+)
+
+Hasil uji ulang pada dua citra baru juga menunjukkan bahwa model eksperimen menjadi lebih baik pada salah satu sampel. Gambar kucing berhasil diprediksi dengan benar, sedangkan gambar anjing masih salah diklasifikasikan menjadi kucing. Penambahan data augmentation membantu karena membuat model lebih sering melihat variasi citra selama training, sehingga model tidak terlalu menghafal pola yang terlalu spesifik. Dropout diperlukan ketika model mulai terlalu cocok dengan data latih atau ketika arsitektur menjadi cukup besar sehingga risiko overfitting meningkat. Namun, model yang lebih kompleks tidak selalu lebih baik, karena penambahan layer dan parameter bisa membuat proses training lebih sulit, lebih lama konvergen, dan justru menurunkan generalisasi jika data pendukungnya tidak cukup.
+
+#figure(
+  image("assets/test_predictions_experimen.png"),
+  caption: [Hasil prediksi model eksperimen pada citra uji baru],
+)
